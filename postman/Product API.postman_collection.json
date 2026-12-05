@@ -1,0 +1,21 @@
+{
+  "info": {
+    "name": "Product REST API",
+    "description": "CRUD and validation requests for the MongoDB Product API. Save the returned _id from Create as productId for the ID based requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "productId", "value": "" }
+  ],
+  "item": [
+    { "name": "POST - Create product", "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 201) pm.collectionVariables.set('productId', pm.response.json().data._id);"] } }], "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman sample product\",\n  \"description\": \"Created for the CRUD demonstration\",\n  \"price\": 24.99,\n  \"quantity\": 5\n}" }, "url": "{{baseUrl}}/api/products" } },
+    { "name": "GET - Retrieve all products", "request": { "method": "GET", "url": "{{baseUrl}}/api/products" } },
+    { "name": "GET - Retrieve product by ID", "request": { "method": "GET", "url": "{{baseUrl}}/api/products/{{productId}}" } },
+    { "name": "PUT - Update product", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"price\": 29.99,\n  \"quantity\": 8\n}" }, "url": "{{baseUrl}}/api/products/{{productId}}" } },
+    { "name": "DELETE - Delete product", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/products/{{productId}}" } },
+    { "name": "Validation failure - negative price", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Invalid sample\",\n  \"price\": -1,\n  \"quantity\": 1\n}" }, "url": "{{baseUrl}}/api/products" } },
+    { "name": "Invalid ObjectId", "request": { "method": "GET", "url": "{{baseUrl}}/api/products/not-an-object-id" } },
+    { "name": "Product not found", "request": { "method": "GET", "url": "{{baseUrl}}/api/products/000000000000000000000000" } }
+  ]
+}
